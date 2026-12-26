@@ -1,0 +1,42 @@
+package com.vietfriendly.dto;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+public record MemberCardDto(
+    Long id,
+    boolean isVip,
+    boolean isBoosted,
+    boolean online,
+    LocalDateTime lastOnlineAt,
+    LocalDateTime createdAt,
+    int age,
+    String username,
+    String nickname,
+    String gender,
+    String seeking,
+    String seekingCity,
+    String identityTag,
+    String city,
+    String district,
+    String hometownCity,
+    Integer heightCm,
+    Integer weightKg,
+    String education,
+    boolean hasChildren,
+    List<String> languages,
+    String occupation,
+    String bio,
+    boolean isFaceVerified,
+    String voiceIntroUrl,
+    String voiceIntroText,
+    int voiceDurationSec,
+    String avatarUrl,
+    String primaryMediaType,
+    List<AuthDtos.PhotoDto> photos,
+    boolean isFavorited,
+    boolean isInterested,
+    String privateNote,
+    Integer distanceKm,
+    boolean isLockedBlur
+) {}

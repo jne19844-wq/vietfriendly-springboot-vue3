@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --vf-paper: 249 245 235;
+  --vf-cream: 254 252 245;
+  --vf-ink: 27 57 48;
+  --vf-muted: 89 109 98;
+  --vf-line: 218 219 205;
+  --vf-mint: 225 238 223;
+  --vf-linen: 239 237 226;
+  --vf-accent: 19 90 75;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --vf-paper: 16 25 24;
+  --vf-cream: 25 37 35;
+  --vf-ink: 237 244 239;
+  --vf-muted: 174 193 185;
+  --vf-line: 55 74 69;
+  --vf-mint: 36 67 57;
+  --vf-linen: 34 49 46;
+  --vf-accent: 128 221 193;
+}
+[data-theme="dark"] :focus-visible { outline-color: #80ddc1; }
+[data-theme="dark"] ::-webkit-scrollbar-thumb { background: #50645e; }
+[data-theme="dark"] .hoian-canvas :is(.bg-white:not(.bg-white.text-\[\#1f1f1f\]), .bg-slate-50, .bg-gray-50) {
+  background-color: rgb(var(--vf-cream));
+}
+[data-theme="dark"] .hoian-canvas :is(.bg-slate-100, .bg-slate-200, .hover\:bg-slate-50:hover, .hover\:bg-slate-100:hover) {
+  background-color: rgb(var(--vf-linen));
+}
+[data-theme="dark"] .hoian-canvas :is(.text-slate-900,.text-slate-800,.text-slate-700,.text-gray-900,.text-stone-800) {
+  color: rgb(var(--vf-ink));
+}
+[data-theme="dark"] .hoian-canvas :is(.text-slate-600,.text-slate-500,.text-slate-400,.text-gray-500) {
+  color: rgb(var(--vf-muted));
+}
+[data-theme="dark"] .hoian-canvas :is(.border-slate-200, .border-slate-100, .border-gray-200) {
+  border-color: rgb(var(--vf-line));
+}
+[data-theme="dark"] .hoian-canvas :is(.text-rose-700,.text-rose-600):not(.bg-rose-50) { color: #ff979f; }
+[data-theme="dark"] .hoian-canvas :is(.text-emerald-700,.text-emerald-600):not(.bg-emerald-50) { color: #76dec3; }
+[data-theme="dark"] .hoian-canvas .privacy-settings [role="switch"] .bg-white { background: white; }
+[data-theme="dark"] .hoian-canvas .hover\:text-white:hover { color: white; }
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: #c7cec1;
+  border-radius: 9999px;
+}
+
+html, body {
+  overscroll-behavior-y: contain;
+}
+
+body {
+  font-family: Inter, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hoian-canvas {
+  --nav-top: calc(60px + env(safe-area-inset-top));
+  --nav-bottom: calc(62px + env(safe-area-inset-bottom));
+  min-height: 100dvh;
+  @apply bg-paper text-ink;
+}
+@media (min-width: 1024px) {
+  .hoian-canvas {
+    --nav-top: 76px;
+    --nav-bottom: 0px;
+  }
+}
+
+.font-hoian-serif, .letter-name {
+  font-family: Georgia, "Times New Roman", "Noto Serif SC", "Songti SC", "SimSun", serif;
+}
+
+@layer components {
+  .hoian-card { @apply rounded-2xl border border-line bg-cream; }
+  .letter-primary, .letter-secondary, .letter-action {
+    @apply inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg text-sm font-bold transition-colors;
+  }
+  .letter-primary { @apply bg-jade px-4 text-white enabled:hover:bg-pine disabled:opacity-60; }
+  .letter-secondary { @apply border border-line text-ink hover:bg-mint; }
+  .letter-action { @apply text-ink hover:bg-mint; }
+  .letter-label { @apply text-xs font-bold uppercase tracking-[.24em] text-jade; }
+  .letter-name { @apply italic leading-tight [overflow-wrap:anywhere]; }
+  .letter-verified { @apply shrink-0 fill-sky-500 stroke-white; }
+  .letter-menu {
+    @apply absolute right-0 top-full z-30 mt-1 w-60 max-w-[85vw] max-h-[60dvh] overflow-auto rounded-xl border border-line bg-cream p-1.5 text-ink shadow-lg;
+  }
+  .letter-menu > :is(a, button) {
+    @apply flex w-full min-h-11 items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium hover:bg-mint;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid rgb(19 90 75 / .45);
+  outline-offset: 2px;
+}
+button:disabled { cursor: not-allowed; }
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  input:not([type="checkbox"]):not([type="radio"]), textarea, select { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

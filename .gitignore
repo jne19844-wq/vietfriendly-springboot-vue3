@@ -1,0 +1,22 @@
+# Java / Spring Boot / IntelliJ IDEA
+target/
+*.class
+*.jar
+*.war
+.idea/
+*.iml
+.mvn/
+mvnw*
+
+# Vue 3 / Node
+node_modules/
+dist/
+.env.local
+.env
+*.p8
+*.log
+.DS_Store
+
+# Project-local development data, binaries and credentials
+/.local/
+/backend/uploads/

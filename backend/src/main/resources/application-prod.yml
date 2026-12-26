@@ -1,0 +1,16 @@
+# Production profile overrides (activate with SPRING_PROFILES_ACTIVE=prod)
+spring:
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: none
+
+app:
+  security:
+    strict-prod-checks: true
+    demo-endpoints-enabled: ${DEMO_ENDPOINTS_ENABLED:false}
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:}
+  otp:
+    dev-preview-enabled: ${OTP_DEV_PREVIEW:false}
+  stripe:
+    allow-unsigned-webhook: ${STRIPE_ALLOW_UNSIGNED_WEBHOOK:false}

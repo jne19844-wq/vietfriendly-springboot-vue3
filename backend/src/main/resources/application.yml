@@ -1,0 +1,101 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: vietfriendly-backend
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 35MB
+      max-request-size: 40MB
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:vietfriendly}?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${DB_USER:root}
+    password: ${DB_PASS:root_password_2026}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  flyway:
+    enabled: ${FLYWAY_ENABLED:true}
+    baseline-on-migrate: true
+    baseline-version: 1
+    locations: classpath:db/migration,classpath:com/vietfriendly/db/migration
+  jpa:
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:none}
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 2000ms
+
+app:
+  chat:
+    # mysql (default local/dev) | mongodb (100K+ DAU offloaded message stream)
+    message-store: ${CHAT_MESSAGE_STORE:mysql}
+    mongodb:
+      uri: ${CHAT_MONGODB_URI:mongodb://localhost:27017/vietfriendly_chat}
+      retention-days: ${CHAT_MESSAGE_RETENTION_DAYS:365}
+  social:
+    base-url: ${SOCIAL_LOGIN_BASE_URL:}
+    google-client-id: ${GOOGLE_CLIENT_ID:}
+    google-client-secret: ${GOOGLE_CLIENT_SECRET:}
+    apple-client-id: ${APPLE_CLIENT_ID:}
+    apple-team-id: ${APPLE_TEAM_ID:}
+    apple-key-id: ${APPLE_KEY_ID:}
+    apple-private-key-path: ${APPLE_PRIVATE_KEY_PATH:}
+    apple-client-secret: ${APPLE_CLIENT_SECRET:}
+  security:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:*}
+    demo-endpoints-enabled: ${DEMO_ENDPOINTS_ENABLED:true}
+  jwt:
+    secret: ${JWT_SECRET:VietFriendly2026DevJwtSecretKeyMustBeAtLeast256BitsLongForHmacSha256!}
+    expiration-seconds: 604800
+  rules:
+    default-cooldown-seconds: ${COOLDOWN_SECONDS:600}
+    default-free-safe-rounds: ${FREE_SAFE_ROUNDS:5}
+    free-photo-limit: 3
+    vip-photo-limit: 50
+    require-face-verification: ${REQUIRE_FACE_VERIFICATION:true}
+    face-verification-grace-hours: ${FACE_VERIFICATION_GRACE_HOURS:24}
+  storage:
+    driver: ${STORAGE_DRIVER:LOCAL}
+    upload-dir: ${UPLOAD_DIR:./uploads}
+    public-base-url: ${PUBLIC_BASE_URL:}
+    s3-endpoint: ${S3_ENDPOINT:}
+    s3-region: ${S3_REGION:auto}
+    s3-bucket: ${S3_BUCKET:vietfriendly-media}
+    s3-access-key: ${S3_ACCESS_KEY:}
+    s3-secret-key: ${S3_SECRET_KEY:}
+    s3-public-cdn: ${S3_PUBLIC_CDN:}
+    s3-path-style: ${S3_PATH_STYLE:true}
+    s3-key-prefix: ${S3_KEY_PREFIX:uploads}
+  stripe:
+    secret-key: ${STRIPE_SECRET_KEY:}
+    webhook-secret: ${STRIPE_WEBHOOK_SECRET:}
+    allow-unsigned-webhook: ${STRIPE_ALLOW_UNSIGNED_WEBHOOK:false}
+    success-url: ${STRIPE_SUCCESS_URL:http://localhost:5173/profile?payment=success}
+    cancel-url: ${STRIPE_CANCEL_URL:http://localhost:5173/profile?payment=cancel}
+  otp:
+    ttl-seconds: 300
+    cooldown-seconds: 60
+    dev-preview-enabled: ${OTP_DEV_PREVIEW:true}
+    sms-webhook-url: ${SMS_WEBHOOK_URL:}
+  llm:
+    api-base: ${LLM_API_BASE:https://generativelanguage.googleapis.com/v1beta/openai}
+    api-key: ${LLM_API_KEY:}
+    model: ${LLM_MODEL:gemini-2.5-flash}
+  translate:
+    free-online-enabled: ${FREE_TRANSLATE_ENABLED:true}
+    google-endpoint: ${FREE_TRANSLATE_GOOGLE_ENDPOINT:https://translate.googleapis.com/translate_a/single}
+    mymemory-endpoint: ${FREE_TRANSLATE_MYMEMORY_ENDPOINT:https://api.mymemory.translated.net/get}
+  face-verify:
+    provider: ${FACE_VERIFY_PROVIDER:LOCAL_COMPARE}
+    endpoint: ${FACE_VERIFY_ENDPOINT:}
+    api-key: ${FACE_VERIFY_API_KEY:}
